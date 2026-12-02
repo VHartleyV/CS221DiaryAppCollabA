@@ -25,47 +25,17 @@
             android:text="DIARY APP"
             android:textSize="34sp" />
 
-        <LinearLayout
-            android:id="@+id/ScrollContainer"
-            android:layout_width="409dp"
-            android:layout_height="729dp"
-            android:layout_marginStart="1dp"
-            android:layout_marginTop="1dp"
-            android:layout_marginEnd="1dp"
-            android:layout_marginBottom="1dp"
-            android:orientation="vertical"
-            android:paddingHorizontal="1dp">
+        <Button
+            android:id="@+id/createNewNoteButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Create" />
 
-            <LinearLayout
-                android:id="@+id/row_1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
+        <ListView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:id="@+id/customListView"/>
 
-                <Button
-                    android:id="@+id/createNewNoteButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Create" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/row_2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/openNoteButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Open" />
-
-            </LinearLayout>
-
-
-        </LinearLayout>
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
