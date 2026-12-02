@@ -28,7 +28,7 @@
             app:srcCompat="@android:drawable/ic_dialog_info" />
 
         <ScrollView
-            android:id="@+id/MainText"
+            android:id="@+id/ScrollView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_weight="1">
@@ -48,7 +48,8 @@
                     android:ems="10"
                     android:gravity="start|top"
                     android:hint="Main text here."
-                    android:inputType="textMultiLine" />
+                    android:inputType="textMultiLine"
+                    android:textSize="20sp" />
 
             </LinearLayout>
         </ScrollView>
