@@ -25,7 +25,9 @@
             android:id="@+id/headerOne"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="DIARY APP" />
+            android:fontFamily="serif-monospace"
+            android:text="DIARY APP"
+            android:textSize="34sp" />
 
         <LinearLayout
             android:id="@+id/row_1"
