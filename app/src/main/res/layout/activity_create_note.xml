@@ -12,18 +12,18 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Write Title Here"
-        tools:layout_editor_absoluteX="35dp"
-        tools:layout_editor_absoluteY="34dp"
-        tools:ignore="MissingConstraints" />
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteX="33dp"
+        tools:layout_editor_absoluteY="44dp" />
 
     <Button
         android:id="@+id/uploadImageBtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Upload Image"
-        tools:layout_editor_absoluteX="36dp"
-        tools:layout_editor_absoluteY="63dp"
-        tools:ignore="MissingConstraints" />
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteX="31dp"
+        tools:layout_editor_absoluteY="269dp" />
 
     <Button
         android:id="@+id/uploadAudioBtn"
@@ -31,33 +31,62 @@
         android:layout_height="wrap_content"
         android:text="Upload Audio"
         tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteX="38dp"
-        tools:layout_editor_absoluteY="123dp" />
+        tools:layout_editor_absoluteX="33dp"
+        tools:layout_editor_absoluteY="95dp" />
 
     <TextView
         android:id="@+id/newTextBox"
         android:layout_width="335dp"
         android:layout_height="231dp"
         android:text="Write Text Here"
+        tools:ignore="MissingConstraints"
         tools:layout_editor_absoluteX="38dp"
-        tools:layout_editor_absoluteY="214dp"
-        tools:ignore="MissingConstraints" />
+        tools:layout_editor_absoluteY="402dp" />
 
     <Button
         android:id="@+id/cancelBtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Cancel"
-        tools:layout_editor_absoluteX="197dp"
-        tools:layout_editor_absoluteY="468dp"
-        tools:ignore="MissingConstraints" />
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteX="171dp"
+        tools:layout_editor_absoluteY="645dp" />
 
     <Button
         android:id="@+id/saveBtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Save"
-        tools:layout_editor_absoluteX="296dp"
-        tools:layout_editor_absoluteY="468dp"
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteX="285dp"
+        tools:layout_editor_absoluteY="645dp" />
+
+    <ImageView
+        android:id="@+id/imagePreview"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        app:layout_constraintBottom_toBottomOf="@+id/uploadImageBtn"
+        app:layout_constraintTop_toTopOf="@+id/uploadImageBtn"
+        app:layout_constraintVertical_bias="0.49"
+        app:srcCompat="@android:drawable/ic_menu_upload"
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteX="200dp" />
+
+    <SeekBar
+        android:id="@+id/audioSeekBar"
+        android:layout_width="228dp"
+        android:layout_height="22dp"
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteX="81dp"
+        tools:layout_editor_absoluteY="166dp" />
+
+    <ImageButton
+        android:id="@+id/audioBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:srcCompat="@android:drawable/ic_media_play"
+        tools:layout_editor_absoluteX="16dp"
+        tools:layout_editor_absoluteY="152dp"
         tools:ignore="MissingConstraints" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

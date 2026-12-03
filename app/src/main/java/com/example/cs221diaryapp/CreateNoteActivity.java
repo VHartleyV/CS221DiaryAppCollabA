@@ -1,7 +1,16 @@
 package com.example.cs221diaryapp;
 
+import android.media.MediaPlayer;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.SeekBar;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -10,15 +19,120 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class CreateNoteActivity extends AppCompatActivity {
 
+    private MediaPlayer mediaPlayer;
+    private ImageView imagePreview;
+    private SeekBar audioSeekBar;
+    private Handler handler = new Handler();
+    private Uri userImage;
+    private Uri userAudio;
+
+
+    private ActivityResultLauncher<String> selectImage;
+    private ActivityResultLauncher<String> selectAudio;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_create_note);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        Button uploadImageButton = findViewById(R.id.uploadImageBtn);
+        Button uploadAudioButton = findViewById(R.id.uploadAudioBtn);
+        ImageButton playAudioButton = findViewById(R.id.audioBtn);
+        audioSeekBar = findViewById(R.id.audioSeekBar);
+        imagePreview = findViewById(R.id.imagePreview);
+
+
+        selectImage = registerForActivityResult(
+                new ActivityResultContracts.GetContent(), uri -> {
+                    if (uri != null) {
+                        userImage = uri;
+                        imagePreview.setImageURI(uri);
+                    }
+                });
+
+        selectAudio = registerForActivityResult(
+                new ActivityResultContracts.GetContent(), uri -> {
+                    if (uri != null) {
+                        userAudio = uri;
+                    }
+                });
+
+        playAudioButton.setOnClickListener(v -> {
+
+            if (userAudio == null) {
+                return;
+            } else {
+                mediaPlayer.release();
+            }
+
+            mediaPlayer = MediaPlayer.create(CreateNoteActivity.this, userAudio
+            );
+
+            mediaPlayer.start();
+
+            audioSeekBar.setMax(
+                    mediaPlayer.getDuration()
+            );
+
+            updateSeekBar();
+        });
+
+        audioSeekBar.setOnSeekBarChangeListener(
+                new SeekBar.OnSeekBarChangeListener() {
+
+                    @Override
+                    public void onProgressChanged(
+                            SeekBar seekBar,
+                            int progress,
+                            boolean fromUser) {
+                        if (fromUser &&
+                                mediaPlayer != null) {
+
+                            mediaPlayer.seekTo(progress);
+                        }
+                    }
+                    @Override
+                    public void onStartTrackingTouch(
+                            SeekBar seekBar) {
+                    }
+                    @Override
+                    public void onStopTrackingTouch(
+                            SeekBar seekBar) {
+                    }
+                });
+
+        uploadImageButton.setOnClickListener(v ->
+                selectImage.launch("image/*"));
+        uploadAudioButton.setOnClickListener(v ->
+                selectAudio.launch("audio/*"));
+    }
+
+    private void updateSeekBar() {
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (mediaPlayer != null &&
+                        mediaPlayer.isPlaying()) {
+                    audioSeekBar.setProgress(
+                            mediaPlayer.getCurrentPosition());
+                    handler.postDelayed(this, 500);
+                }
+            }
+        }, 0);
+    }
+    @Override
+    protected void onDestroy() {
+        if (mediaPlayer != null) {
+            mediaPlayer.release();
+            mediaPlayer = null;
+        }
+        super.onDestroy();
     }
 }
