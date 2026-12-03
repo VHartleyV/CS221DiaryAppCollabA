@@ -12,81 +12,90 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Write Title Here"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteX="33dp"
-        tools:layout_editor_absoluteY="44dp" />
+        android:layout_marginStart="33dp"
+        android:layout_marginTop="44dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
 
     <Button
         android:id="@+id/uploadImageBtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Upload Image"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteX="31dp"
-        tools:layout_editor_absoluteY="269dp" />
+        android:layout_marginStart="31dp"
+        android:layout_marginTop="269dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <Button
         android:id="@+id/uploadAudioBtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Upload Audio"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteX="33dp"
-        tools:layout_editor_absoluteY="95dp" />
+        android:layout_marginStart="33dp"
+        android:layout_marginTop="95dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/newTextBox"
         android:layout_width="335dp"
         android:layout_height="231dp"
         android:text="Write Text Here"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteX="38dp"
-        tools:layout_editor_absoluteY="402dp" />
+        android:layout_marginStart="38dp"
+        android:layout_marginTop="402dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <Button
         android:id="@+id/cancelBtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Cancel"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteX="171dp"
-        tools:layout_editor_absoluteY="645dp" />
+        android:layout_marginStart="171dp"
+        android:layout_marginTop="645dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <Button
         android:id="@+id/saveBtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Save"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteX="285dp"
-        tools:layout_editor_absoluteY="645dp" />
+        android:layout_marginStart="285dp"
+        android:layout_marginTop="645dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/imagePreview"
         android:layout_width="150dp"
         android:layout_height="150dp"
-        app:layout_constraintBottom_toBottomOf="@+id/uploadImageBtn"
-        app:layout_constraintTop_toTopOf="@+id/uploadImageBtn"
-        app:layout_constraintVertical_bias="0.49"
+        android:layout_marginStart="200dp"
         app:srcCompat="@android:drawable/ic_menu_upload"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteX="200dp" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/uploadImageBtn"
+        app:layout_constraintBottom_toBottomOf="@id/uploadImageBtn" />
 
     <SeekBar
         android:id="@+id/audioSeekBar"
         android:layout_width="228dp"
-        android:layout_height="22dp"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteX="81dp"
-        tools:layout_editor_absoluteY="166dp" />
+        android:layout_height="wrap_content"
+        android:layout_marginStart="81dp"
+        android:layout_marginTop="166dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageButton
-        android:id="@+id/audioBtn"
+        android:id="@+id/playAudioBtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:contentDescription="Play Audio"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="152dp"
         app:srcCompat="@android:drawable/ic_media_play"
-        tools:layout_editor_absoluteX="16dp"
-        tools:layout_editor_absoluteY="152dp"
-        tools:ignore="MissingConstraints" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

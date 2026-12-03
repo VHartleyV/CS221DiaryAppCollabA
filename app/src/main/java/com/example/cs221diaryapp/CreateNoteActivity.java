@@ -44,7 +44,7 @@ public class CreateNoteActivity extends AppCompatActivity {
 
         Button uploadImageButton = findViewById(R.id.uploadImageBtn);
         Button uploadAudioButton = findViewById(R.id.uploadAudioBtn);
-        ImageButton playAudioButton = findViewById(R.id.audioBtn);
+        ImageButton playAudioButton = findViewById(R.id.playAudioBtn);
         audioSeekBar = findViewById(R.id.audioSeekBar);
         imagePreview = findViewById(R.id.imagePreview);
 
