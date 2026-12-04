@@ -38,6 +38,18 @@
             android:layout_height="wrap_content"
             android:text="Set Reminder" />
 
+        <Button
+            android:id="@+id/startBrowse"
+            android:layout_width="143dp"
+            android:layout_height="wrap_content"
+            android:text="start browse music" />
+
+        <Button
+            android:id="@+id/stopBrowse"
+            android:layout_width="145dp"
+            android:layout_height="wrap_content"
+            android:text="stop browse music" />
+
         <ListView
             android:layout_width="match_parent"
             android:layout_height="match_parent"

@@ -131,6 +131,20 @@
                 android:text="Save"
                 tools:ignore="MissingConstraints" />
 
+            <Button
+                android:id="@+id/startBrowseCreateNote"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="start browse music" />
+
+            <Button
+                android:id="@+id/stopBrowseCreateNote"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="stop browse music" />
+
         </LinearLayout>
 
     </LinearLayout>

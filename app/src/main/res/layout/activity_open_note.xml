@@ -77,6 +77,20 @@
                 android:layout_height="wrap_content"
                 android:text="Back"
                 tools:ignore="MissingConstraints" />
+
+            <Button
+                android:id="@+id/startBrowseOpenNote"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="start browse music" />
+
+            <Button
+                android:id="@+id/stopBrowseOpenNote"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="stop browse music" />
         </LinearLayout>
 
     </LinearLayout>
