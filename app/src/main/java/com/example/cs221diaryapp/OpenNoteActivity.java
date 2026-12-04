@@ -92,6 +92,21 @@ public class OpenNoteActivity extends AppCompatActivity {
                 startActivity(backtomain);
             }
         });
+
+        Button startBrowseOpenNote = findViewById(R.id.startBrowseOpenNote);
+        Button stopBrowseOpenNote = findViewById(R.id.stopBrowseOpenNote);
+        startBrowseOpenNote.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startService(new Intent(OpenNoteActivity.this, MusicService.class));
+            }
+        });
+        stopBrowseOpenNote.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                stopService(new Intent(OpenNoteActivity.this, MusicService.class));
+            }
+        });
     }
     @Override
     protected void onDestroy() {

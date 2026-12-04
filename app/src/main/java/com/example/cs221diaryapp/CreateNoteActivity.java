@@ -5,6 +5,7 @@ import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -184,6 +185,21 @@ public class CreateNoteActivity extends AppCompatActivity {
         //cancel
         cancelBtn.setOnClickListener(v -> {
             finish();
+        });
+
+        Button startBrowseCreateNote = findViewById(R.id.startBrowseCreateNote);
+        Button stopBrowseCreateNote = findViewById(R.id.stopBrowseCreateNote);
+        startBrowseCreateNote.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startService(new Intent(CreateNoteActivity.this, MusicService.class));
+            }
+        });
+        stopBrowseCreateNote.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                stopService(new Intent(CreateNoteActivity.this, MusicService.class));
+            }
         });
 
 

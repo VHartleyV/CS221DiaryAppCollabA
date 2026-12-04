@@ -64,6 +64,23 @@ public class MainActivity extends AppCompatActivity {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1001);
         }
 
+        Button startBrowse = findViewById(R.id.startBrowse);
+        Button stopBrowse = findViewById(R.id.stopBrowse);
+        startBrowse.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startService(new Intent(MainActivity.this, MusicService.class));
+            }
+        });
+        stopBrowse.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                stopService(new Intent(MainActivity.this, MusicService.class));
+            }
+        });
+
+
+
 
 
         /*openNoteButton.setOnClickListener(v->{
