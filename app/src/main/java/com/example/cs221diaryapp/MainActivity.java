@@ -18,35 +18,32 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.lifecycle.ViewTreeLifecycleOwner;
 
 import java.util.Calendar;
 
 public class MainActivity extends AppCompatActivity {
-    String pictureList[] = {"Deer", "Squirrel"};
-    int[] myImages = {R.drawable.deer, R.drawable.squirrels};
-
     ListView listView;
+	NoteStorageHelper storageSystem;
 
+	CustomBaseAdapter adapter;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
-
         listView = (ListView) findViewById(R.id.customListView);
-        CustomBaseAdapter customBaseAdapter = new CustomBaseAdapter(getApplicationContext(), pictureList, myImages);
-        listView.setAdapter(customBaseAdapter);
-
+		storageSystem = new NoteStorageHelper(this);
+		storageSystem.loadList();
+		adapter = new CustomBaseAdapter(this, storageSystem.notelist);
+        listView.setAdapter(adapter);
         Button createNoteButton = findViewById(R.id.createNewNoteButton);
         //Button openNoteButton = findViewById(R.id.openNoteButton);
         Button ReminderAlarmButton = findViewById(R.id.ReminderAlarmButton);
 
-        createNoteButton.setOnClickListener(v->{
-            Intent CreateNoteIntent = new Intent(MainActivity.this, CreateNoteActivity.class);
+        createNoteButton.setOnClickListener(v->{Intent CreateNoteIntent = new Intent(MainActivity.this, CreateNoteActivity.class);
             MainActivity.this.startActivity(CreateNoteIntent);
         });
 
@@ -67,4 +64,10 @@ public class MainActivity extends AppCompatActivity {
         });*/
 
     }
+	@Override
+	protected void onResume(){
+		super.onResume();
+		storageSystem.loadList();
+		adapter.notifyDataSetChanged();
+	}
 }

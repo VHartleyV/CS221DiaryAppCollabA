@@ -29,7 +29,7 @@
             app:srcCompat="@android:drawable/ic_dialog_info" />
 
         <ScrollView
-            android:id="@+id/ScrollView"
+            android:id="@+id/noteContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_weight="1">
