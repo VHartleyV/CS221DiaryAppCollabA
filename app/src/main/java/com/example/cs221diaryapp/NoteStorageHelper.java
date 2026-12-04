@@ -1,4 +1,7 @@
 package com.example.cs221diaryapp;
+import android.content.Intent;
+import android.net.Uri;
+
 import java.util.UUID;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -21,8 +24,8 @@ public class NoteStorageHelper {
 		public final String id;
 		public String title;
 	    public String content;
-		public String img;
-	    public String audio;
+		public String img = "";
+	    public String audio = "";
 	
 	    public Note(String title, String content, String img, String audio){
 			this.id = UUID.randomUUID().toString();
@@ -76,7 +79,7 @@ public class NoteStorageHelper {
 				String name = fileNoteList[i].getName();
 				String id = name.substring(0, name.length() - ".json".length());
 				JSONObject json = new JSONObject(sb.toString());
-				Note newNote = new Note(id, json.getString("title"), json.optString("content"), json.optString("img"), json.optString("audio"));
+				Note newNote = new Note(id, json.optString("title"), json.optString("content"), json.optString("img"), json.optString("audio"));
 				notelist.add(newNote);
 
 				}
@@ -114,8 +117,17 @@ public class NoteStorageHelper {
 			File fileToDelete = fileFor(note);
 			fileToDelete.delete();
 			notelist.remove(note);
-			
-        }
+		    releaseUri(note.img);
+			releaseUri(note.audio);
+			}
+		private void releaseUri(String uriString) {
+			if (uriString.isEmpty()) return;
+			try {
+				context.getContentResolver().releasePersistableUriPermission(
+						Uri.parse(uriString), Intent.FLAG_GRANT_READ_URI_PERMISSION);
+			} catch (SecurityException ignored) {}
+		}
+			}
 
-    }
+
 

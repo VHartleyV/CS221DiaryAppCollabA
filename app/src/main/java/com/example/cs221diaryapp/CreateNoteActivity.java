@@ -1,14 +1,17 @@
 package com.example.cs221diaryapp;
 
+import android.content.Intent;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.SeekBar;
-
+import com.example.cs221diaryapp.NoteStorageHelper;
+import com.example.cs221diaryapp.NoteStorageHelper.Note;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,11 +30,9 @@ public class CreateNoteActivity extends AppCompatActivity {
     private Uri userAudio;
 
 
-    private ActivityResultLauncher<String> selectImage;
-    private ActivityResultLauncher<String> selectAudio;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    private ActivityResultLauncher<String[]> selectImage;
+    private ActivityResultLauncher<String[]> selectAudio;
+    @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_create_note);
@@ -48,18 +49,29 @@ public class CreateNoteActivity extends AppCompatActivity {
         audioSeekBar = findViewById(R.id.audioSeekBar);
         imagePreview = findViewById(R.id.imagePreview);
 
+		//ids
+		EditText noteTitle = findViewById(R.id.noteTitle);
+        EditText noteContent = findViewById(R.id.noteContent);
+        Button saveBtn = findViewById(R.id.saveBtn);
+        Button cancelBtn = findViewById(R.id.cancelBtn);
+
+
 
         selectImage = registerForActivityResult(
-                new ActivityResultContracts.GetContent(), uri -> {
+                new ActivityResultContracts.OpenDocument(), uri -> {
                     if (uri != null) {
+						getContentResolver().takePersistableUriPermission(
+							uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
                         userImage = uri;
                         imagePreview.setImageURI(uri);
                     }
                 });
 
         selectAudio = registerForActivityResult(
-                new ActivityResultContracts.GetContent(), uri -> {
+                new ActivityResultContracts.OpenDocument(), uri -> {
                     if (uri != null) {
+						getContentResolver().takePersistableUriPermission(
+							uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
                         userAudio = uri;
                     }
                 });
@@ -68,9 +80,11 @@ public class CreateNoteActivity extends AppCompatActivity {
 
             if (userAudio == null) {
                 return;
-            } else {
+			}
+            if (mediaPlayer != null){
                 mediaPlayer.release();
             }
+			
 
             mediaPlayer = MediaPlayer.create(CreateNoteActivity.this, userAudio
             );
@@ -109,9 +123,45 @@ public class CreateNoteActivity extends AppCompatActivity {
                 });
 
         uploadImageButton.setOnClickListener(v ->
-                selectImage.launch("image/*"));
+                selectImage.launch(new String[]{"image/*"}));
         uploadAudioButton.setOnClickListener(v ->
-                selectAudio.launch("audio/*"));
+                selectAudio.launch(new String[]{"audio/*"}));
+		//save button and cancel button functionality
+		NoteStorageHelper storageSystem = new NoteStorageHelper(this);
+		storageSystem.loadList();
+
+		//save
+        saveBtn.setOnClickListener(v -> {
+			String title = noteTitle.getText().toString();
+			String content = noteContent.getText().toString();
+			if (title.isEmpty()){
+			noteTitle.setError("Please enter a title or note");
+			return;
+			}
+			//imageUri
+            String imageUriStr = "";
+            if (userImage != null){imageUriStr = userImage.toString();}
+			//audioUri
+            String audioUriStr = "";
+			if (userAudio != null){audioUriStr = userAudio.toString();}
+
+			//creating and saving Note with helper
+			Note savedNote = new Note(title, content, imageUriStr, audioUriStr);
+			storageSystem.addNote(savedNote);
+            //finish activity
+            finish();
+        });
+		//cancel
+        cancelBtn.setOnClickListener(v -> {
+            finish();
+        });
+
+
+
+
+
+
+
     }
 
     private void updateSeekBar() {
@@ -133,6 +183,10 @@ public class CreateNoteActivity extends AppCompatActivity {
             mediaPlayer.release();
             mediaPlayer = null;
         }
+		handler.removeCallbacksAndMessages(null);
         super.onDestroy();
     }
-}
+
+	}
+
+
