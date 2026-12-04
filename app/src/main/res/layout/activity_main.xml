@@ -31,6 +31,12 @@
             android:layout_height="wrap_content"
             android:text="Create" />
 
+        <Button
+            android:id="@+id/ReminderAlarmButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Set Reminder" />
+
         <ListView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
