@@ -1,13 +1,25 @@
 package com.example.cs221diaryapp;
 
+import android.Manifest;
+import android.app.AlarmManager;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ListView;
-import java.util.ArrayList;
+import android.widget.TimePicker;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
+
+import java.util.Calendar;
 
 public class MainActivity extends AppCompatActivity {
     ListView listView;
@@ -29,11 +41,21 @@ public class MainActivity extends AppCompatActivity {
         listView.setAdapter(adapter);
         Button createNoteButton = findViewById(R.id.createNewNoteButton);
         //Button openNoteButton = findViewById(R.id.openNoteButton);
+        Button ReminderAlarmButton = findViewById(R.id.ReminderAlarmButton);
 
         createNoteButton.setOnClickListener(v->{Intent CreateNoteIntent = new Intent(MainActivity.this, CreateNoteActivity.class);
             MainActivity.this.startActivity(CreateNoteIntent);
-
         });
+
+        ReminderAlarmButton.setOnClickListener(v->{
+            Intent ReminderAlarmIntent = new Intent(MainActivity.this, SetNotification.class);
+            MainActivity.this.startActivity(ReminderAlarmIntent);
+        });
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1001);
+        }
+
+
 
         /*openNoteButton.setOnClickListener(v->{
             Intent OpenNoteIntent = new Intent(MainActivity.this, OpenNoteActivity.class);

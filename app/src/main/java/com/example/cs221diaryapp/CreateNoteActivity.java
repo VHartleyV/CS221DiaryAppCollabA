@@ -5,6 +5,7 @@ import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -46,6 +47,7 @@ public class CreateNoteActivity extends AppCompatActivity {
         Button uploadImageButton = findViewById(R.id.uploadImageBtn);
         Button uploadAudioButton = findViewById(R.id.uploadAudioBtn);
         ImageButton playAudioButton = findViewById(R.id.playAudioBtn);
+        Button cancelButton = findViewById(R.id.cancelBtn);
         audioSeekBar = findViewById(R.id.audioSeekBar);
         imagePreview = findViewById(R.id.imagePreview);
 
@@ -123,45 +125,18 @@ public class CreateNoteActivity extends AppCompatActivity {
                 });
 
         uploadImageButton.setOnClickListener(v ->
-                selectImage.launch(new String[]{"image/*"}));
+                selectImage.launch("*/*"));
         uploadAudioButton.setOnClickListener(v ->
-                selectAudio.launch(new String[]{"audio/*"}));
-		//save button and cancel button functionality
-		NoteStorageHelper storageSystem = new NoteStorageHelper(this);
-		storageSystem.loadList();
+                selectAudio.launch("*/*"));
 
-		//save
-        saveBtn.setOnClickListener(v -> {
-			String title = noteTitle.getText().toString();
-			String content = noteContent.getText().toString();
-			if (title.isEmpty()){
-			noteTitle.setError("Please enter a title or note");
-			return;
-			}
-			//imageUri
-            String imageUriStr = "";
-            if (userImage != null){imageUriStr = userImage.toString();}
-			//audioUri
-            String audioUriStr = "";
-			if (userAudio != null){audioUriStr = userAudio.toString();}
-
-			//creating and saving Note with helper
-			Note savedNote = new Note(title, content, imageUriStr, audioUriStr);
-			storageSystem.addNote(savedNote);
-            //finish activity
-            finish();
+        cancelButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent backToMainPage = new Intent(
+                        CreateNoteActivity.this, MainActivity.class);
+                startActivity(backToMainPage);
+            }
         });
-		//cancel
-        cancelBtn.setOnClickListener(v -> {
-            finish();
-        });
-
-
-
-
-
-
-
     }
 
     private void updateSeekBar() {
