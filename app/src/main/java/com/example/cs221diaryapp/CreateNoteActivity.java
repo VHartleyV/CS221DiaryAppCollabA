@@ -29,6 +29,8 @@ public class CreateNoteActivity extends AppCompatActivity {
     private Uri userImage;
     private Uri userAudio;
 
+    public boolean alreadyPlaying;
+
 
     private ActivityResultLauncher<String[]> selectImage;
     private ActivityResultLauncher<String[]> selectAudio;
@@ -85,7 +87,7 @@ public class CreateNoteActivity extends AppCompatActivity {
             }
 
             /// First time audio is played
-            if (mediaPlayer == null) {
+            if (mediaPlayer != null && !alreadyPlaying()) {
 
                 mediaPlayer = MediaPlayer.create(
                         CreateNoteActivity.this,
@@ -104,6 +106,7 @@ public class CreateNoteActivity extends AppCompatActivity {
                     audioSeekBar.setProgress(0);
                     mediaPlayer.seekTo(0);
                 });
+                alreadyPlaying = true;
             }
 
             ///On button press pause or play audio, and change button image
@@ -189,6 +192,11 @@ public class CreateNoteActivity extends AppCompatActivity {
 
 
 
+    }
+
+
+    public boolean alreadyPlaying() {
+        return alreadyPlaying;
     }
 
     private void updateSeekBar() {
