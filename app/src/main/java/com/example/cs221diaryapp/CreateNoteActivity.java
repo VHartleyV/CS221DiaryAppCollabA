@@ -83,21 +83,46 @@ public class CreateNoteActivity extends AppCompatActivity {
             if (userAudio == null) {
                 return;
             }
-            if (mediaPlayer != null){
-                mediaPlayer.release();
+
+            /// First time audio is played
+            if (mediaPlayer == null) {
+
+                mediaPlayer = MediaPlayer.create(
+                        CreateNoteActivity.this,
+                        userAudio
+                );
+                audioSeekBar.setMax(
+                        mediaPlayer.getDuration()
+                );
+
+                mediaPlayer.setOnCompletionListener(mp -> {
+
+                    playAudioButton.setImageResource(
+                            android.R.drawable.ic_media_play
+                    );
+
+                    audioSeekBar.setProgress(0);
+                    mediaPlayer.seekTo(0);
+                });
             }
 
+            ///On button press pause or play audio, and change button image
+            if (mediaPlayer.isPlaying()) {
 
-            mediaPlayer = MediaPlayer.create(CreateNoteActivity.this, userAudio
-            );
+                mediaPlayer.pause();
+                /// Change icon to PLAY
+                playAudioButton.setImageResource(
+                        android.R.drawable.ic_media_play
+                );
+            } else {
+                mediaPlayer.start();
+                /// Change icon to PAUSE
+                playAudioButton.setImageResource(
+                        android.R.drawable.ic_media_pause
+                );
 
-            mediaPlayer.start();
-
-            audioSeekBar.setMax(
-                    mediaPlayer.getDuration()
-            );
-
-            updateSeekBar();
+                updateSeekBar();
+            }
         });
 
         audioSeekBar.setOnSeekBarChangeListener(
