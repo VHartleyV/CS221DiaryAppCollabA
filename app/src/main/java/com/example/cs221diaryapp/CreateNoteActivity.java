@@ -56,6 +56,8 @@ public class CreateNoteActivity extends AppCompatActivity {
         Button cancelBtn = findViewById(R.id.cancelBtn);
 
 
+        mediaPlayer = new MediaPlayer();
+
 
         selectImage = registerForActivityResult(
                 new ActivityResultContracts.OpenDocument(), uri -> {

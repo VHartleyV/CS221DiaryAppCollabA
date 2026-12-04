@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TimePicker;
@@ -39,6 +40,13 @@ public class MainActivity extends AppCompatActivity {
 		storageSystem.loadList();
 		adapter = new CustomBaseAdapter(this, storageSystem.notelist);
         listView.setAdapter(adapter);
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Intent OpenNoteIntent = new Intent(MainActivity.this, OpenNoteActivity.class);
+                MainActivity.this.startActivity(OpenNoteIntent);
+            }
+        });
         Button createNoteButton = findViewById(R.id.createNewNoteButton);
         //Button openNoteButton = findViewById(R.id.openNoteButton);
         Button ReminderAlarmButton = findViewById(R.id.ReminderAlarmButton);
