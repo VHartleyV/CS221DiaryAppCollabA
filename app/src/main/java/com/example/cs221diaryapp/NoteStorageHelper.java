@@ -20,9 +20,9 @@ public class NoteStorageHelper {
 	
 		public final String id;
 		public String title;
-	    public String content = "content.id";
-		public String img = "image.id";
-	    public String audio = "audio.id";
+	    public String content;
+		public String img;
+	    public String audio;
 	
 	    public Note(String title, String content, String img, String audio){
 			this.id = UUID.randomUUID().toString();
