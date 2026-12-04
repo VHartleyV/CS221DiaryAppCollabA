@@ -7,94 +7,95 @@
     android:layout_height="match_parent"
     tools:context=".CreateNoteActivity">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:paddingHorizontal="5dp"
-        android:paddingVertical="1dp"
-        tools:layout_editor_absoluteX="10dp"
-        tools:layout_editor_absoluteY="18dp">
+    <TextView
+        android:id="@+id/newTitleBox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Write Title Here"
+        android:layout_marginStart="33dp"
+        android:layout_marginTop="44dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/ActivityTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fontFamily="serif-monospace"
-            android:text="New Note"
-            android:textSize="34sp" />
 
-        <EditText
-            android:id="@+id/editTextText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Title here"
-            android:inputType="text"
-            android:textSize="24sp" />
+    <Button
+        android:id="@+id/uploadImageBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Upload Image"
+        android:layout_marginStart="31dp"
+        android:layout_marginTop="269dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
+    <Button
+        android:id="@+id/uploadAudioBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Upload Audio"
+        android:layout_marginStart="33dp"
+        android:layout_marginTop="95dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-            <Button
-                android:id="@+id/uploadImageBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Upload Image"
-                tools:ignore="MissingConstraints" />
+    <TextView
+        android:id="@+id/newTextBox"
+        android:layout_width="335dp"
+        android:layout_height="231dp"
+        android:text="Write Text Here"
+        android:layout_marginStart="38dp"
+        android:layout_marginTop="402dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-            <Button
-                android:id="@+id/uploadAudioBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Upload Audio"
-                tools:ignore="MissingConstraints" />
-        </LinearLayout>
+    <Button
+        android:id="@+id/cancelBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Cancel"
+        android:layout_marginStart="171dp"
+        android:layout_marginTop="645dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1">
+    <Button
+        android:id="@+id/saveBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Save"
+        android:layout_marginStart="285dp"
+        android:layout_marginTop="645dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
+    <ImageView
+        android:id="@+id/imagePreview"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginStart="200dp"
+        app:srcCompat="@android:drawable/ic_menu_upload"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/uploadImageBtn"
+        app:layout_constraintBottom_toBottomOf="@id/uploadImageBtn" />
 
-                <EditText
-                    android:id="@+id/ScrollView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ems="10"
-                    android:gravity="start|top"
-                    android:hint="Text Here: "
-                    android:inputType="textMultiLine" />
+    <SeekBar
+        android:id="@+id/audioSeekBar"
+        android:layout_width="228dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="81dp"
+        android:layout_marginTop="166dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-            </LinearLayout>
-        </ScrollView>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="right"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/cancelBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Cancel"
-                tools:ignore="MissingConstraints" />
-
-            <Button
-                android:id="@+id/saveBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Save"
-                tools:ignore="MissingConstraints" />
-        </LinearLayout>
-
-    </LinearLayout>
+    <ImageButton
+        android:id="@+id/playAudioBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="Play Audio"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="152dp"
+        app:srcCompat="@android:drawable/ic_media_play"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
