@@ -44,6 +44,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 Intent OpenNoteIntent = new Intent(MainActivity.this, OpenNoteActivity.class);
+                OpenNoteIntent.putExtra("noteIndex", position);
                 MainActivity.this.startActivity(OpenNoteIntent);
             }
         });

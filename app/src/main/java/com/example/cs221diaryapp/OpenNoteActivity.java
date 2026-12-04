@@ -16,6 +16,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+
 public class OpenNoteActivity extends AppCompatActivity {
     private MediaPlayer mediaPlayer;
 
@@ -80,6 +82,14 @@ public class OpenNoteActivity extends AppCompatActivity {
 
             } else {
                 mediaPlayer.start();
+            }
+        });
+
+        backBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent backtomain = new Intent(OpenNoteActivity.this, MainActivity.class);
+                startActivity(backtomain);
             }
         });
     }
