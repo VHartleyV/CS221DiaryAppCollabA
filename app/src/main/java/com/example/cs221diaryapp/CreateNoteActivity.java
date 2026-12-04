@@ -109,9 +109,9 @@ public class CreateNoteActivity extends AppCompatActivity {
                 });
 
         uploadImageButton.setOnClickListener(v ->
-                selectImage.launch("image/*"));
+                selectImage.launch("*/*"));
         uploadAudioButton.setOnClickListener(v ->
-                selectAudio.launch("audio/*"));
+                selectAudio.launch("*/*"));
     }
 
     private void updateSeekBar() {
