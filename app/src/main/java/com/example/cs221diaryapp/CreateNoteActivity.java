@@ -1,9 +1,11 @@
 package com.example.cs221diaryapp;
 
+import android.content.Intent;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -45,6 +47,7 @@ public class CreateNoteActivity extends AppCompatActivity {
         Button uploadImageButton = findViewById(R.id.uploadImageBtn);
         Button uploadAudioButton = findViewById(R.id.uploadAudioBtn);
         ImageButton playAudioButton = findViewById(R.id.playAudioBtn);
+        Button cancelButton = findViewById(R.id.cancelBtn);
         audioSeekBar = findViewById(R.id.audioSeekBar);
         imagePreview = findViewById(R.id.imagePreview);
 
@@ -112,6 +115,15 @@ public class CreateNoteActivity extends AppCompatActivity {
                 selectImage.launch("*/*"));
         uploadAudioButton.setOnClickListener(v ->
                 selectAudio.launch("*/*"));
+
+        cancelButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent backToMainPage = new Intent(
+                        CreateNoteActivity.this, MainActivity.class);
+                startActivity(backToMainPage);
+            }
+        });
     }
 
     private void updateSeekBar() {
