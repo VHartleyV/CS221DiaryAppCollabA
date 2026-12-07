@@ -92,12 +92,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        listView.setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                return event.getAction() == MotionEvent.ACTION_MOVE;
-            }
-        });
+
 
 
 
