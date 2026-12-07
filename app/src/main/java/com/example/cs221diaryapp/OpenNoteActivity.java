@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.ToggleButton;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -37,7 +38,7 @@ public class OpenNoteActivity extends AppCompatActivity {
         });
 
         EditText noteTitle = findViewById(R.id.NoteTitle);
-        EditText noteContent = findViewById(R.id.Main_Text);
+        TextView noteContent = findViewById(R.id.Main_Text);
         ImageView noteImage = findViewById(R.id.Image);
         ToggleButton playPauseBtn = findViewById(R.id.togglePlayPauseBtn);
         Button backBtn = findViewById(R.id.backBtn);
