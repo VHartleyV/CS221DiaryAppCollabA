@@ -37,7 +37,7 @@ public class OpenNoteActivity extends AppCompatActivity {
             return insets;
         });
 
-        EditText noteTitle = findViewById(R.id.NoteTitle);
+        TextView noteTitle = findViewById(R.id.NoteTitle);
         TextView noteContent = findViewById(R.id.Main_Text);
         ImageView noteImage = findViewById(R.id.Image);
         ToggleButton playPauseBtn = findViewById(R.id.togglePlayPauseBtn);
