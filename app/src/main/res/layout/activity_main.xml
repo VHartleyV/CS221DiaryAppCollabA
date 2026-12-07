@@ -51,9 +51,9 @@
             android:text="stop browse music" />
 
         <ListView
+            android:id="@+id/customListView"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:id="@+id/customListView"/>
+            android:layout_height="match_parent" />
 
     </LinearLayout>
 
