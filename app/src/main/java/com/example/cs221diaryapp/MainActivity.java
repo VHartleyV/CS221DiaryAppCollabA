@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.Button;
@@ -20,7 +21,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
     ListView listView;
@@ -46,6 +49,16 @@ public class MainActivity extends AppCompatActivity {
                 Intent OpenNoteIntent = new Intent(MainActivity.this, OpenNoteActivity.class);
                 OpenNoteIntent.putExtra("noteIndex", position);
                 MainActivity.this.startActivity(OpenNoteIntent);
+            }
+        });
+
+        listView.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+            @Override
+            public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+                NoteStorageHelper.Note note = storageSystem.notelist.get(position);
+                storageSystem.deleteNote(note);
+                adapter.notifyDataSetChanged();
+                return true;
             }
         });
         Button createNoteButton = findViewById(R.id.createNewNoteButton);
@@ -76,6 +89,13 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 stopService(new Intent(MainActivity.this, MusicService.class));
+            }
+        });
+
+        listView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                return event.getAction() == MotionEvent.ACTION_MOVE;
             }
         });
 
